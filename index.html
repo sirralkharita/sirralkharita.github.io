@@ -18,11 +18,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://sirralkharita.github.io/">
 <meta property="og:url" content="https://sirralkharita.github.io/">
-<meta property="og:image" content="https://sirralkharita.github.io/og-image.svg">
+<meta property="og:image" content="https://sirralkharita.github.io/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="سرّ الخريطة — كرة أرضية بخطوط الطول والعرض">
-<meta name="twitter:image" content="https://sirralkharita.github.io/og-image.svg">
+<meta name="twitter:image" content="https://sirralkharita.github.io/og-image.jpg">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"سرّ الخريطة","alternateName":"Sirr AlKharita","description":"ألغاز جغرافية قصيرة بالعربية من حول العالم","url":"https://sirralkharita.github.io/","sameAs":["https://www.youtube.com/@SirrAlKharita","https://www.facebook.com/SirrAlKharita","https://www.instagram.com/sirralkharita","https://www.tiktok.com/@sirralkharita","https://x.com/SirrAlKharita"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"سرّ الخريطة","alternateName":"Sirr AlKharita","url":"https://sirralkharita.github.io/"}
 </script>
 <style>
 :root{color-scheme:dark;--sea:#0a2540;--deep:#061a2e;--sky:#8fd3ff;--sand:#f2c57c;--pink:#ff5c8a;--ink:#f4f8fc;--mute:#a9bfd4;--line:rgba(143,211,255,.18)}
@@ -56,7 +62,7 @@ a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 .pf{transition:transform .18s,border-color .18s}.pf:hover{transform:translateY(-2px)}
 .top{box-shadow:0 8px 30px rgba(0,0,0,.25)}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.globe .pin{animation:floaty 4.5s ease-in-out infinite}
+.globe .pin{animation:floaty 4.5s ease-in-out 1}
 .globe .pin:nth-of-type(2){animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -70,7 +76,7 @@ a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px}
 .logo svg{width:34px;height:34px}
 .top nav{display:flex;gap:18px;flex-wrap:wrap}.top nav a{color:var(--mute);text-decoration:none;font-size:15px}.top nav a:hover{color:var(--ink)}
-@media(max-width:640px){.top .wrap{height:auto;min-height:64px;padding-block:10px;flex-wrap:wrap}.top nav{gap:12px}.top nav a{font-size:14px}}
+@media(max-width:640px){html{scroll-padding-top:120px}.top .wrap{height:auto;min-height:64px;padding-block:10px;flex-wrap:wrap}.top nav{gap:12px}.top nav a{font-size:14px}}
 </style>
 <header class="top"><div class="wrap">
 <a class="logo" href="#"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#8fd3ff" stroke-width="2"/><path d="M20 5v30M5 20h30" stroke="#8fd3ff" stroke-width="1" opacity=".5"/><path d="M20 9l4 11-4 11-4-11z" fill="#ff5c8a"/><circle cx="20" cy="20" r="2" fill="#f4f8fc"/></svg>سرّ الخريطة</a>
@@ -89,7 +95,7 @@ a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 .btn.main{background:var(--pink);color:var(--deep)}.btn.ghost{border:1.5px solid var(--sky);color:var(--sky)}
 .btn:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
 .globe{width:100%;max-width:560px;justify-self:center;aspect-ratio:1}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;text-align:center}.hero p.lead{margin-inline:auto}.cta{justify-content:center}.globe{max-width:340px;grid-row:1}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;text-align:center}.hero p.lead{margin-inline:auto}.cta{justify-content:center}.globe{max-width:200px}}
 </style>
 <main id="main">
 <section class="hero"><div class="wrap">
@@ -128,7 +134,8 @@ a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 .band{padding:72px 0}.band.alt{background:var(--deep)}
 .band h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}
 .band .sub{color:var(--mute);max-width:62ch;margin:0 0 34px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,1fr);gap:12px}.cards .card{padding:14px}.cards .card .map{height:72px}}
 .card{position:relative;background:linear-gradient(160deg,#103558,#0b2a48);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-4px);border-color:var(--sky)}.card:focus-visible{transform:translateY(-4px);border-color:var(--sky);outline:3px solid var(--sand);outline-offset:3px}
 .card .map{height:110px;border-radius:12px;background:var(--deep);display:grid;place-items:center}
