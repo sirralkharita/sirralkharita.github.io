@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#061a2e"/>
+<circle cx="880" cy="315" r="220" fill="#0f3a63" stroke="#8fd3ff" stroke-opacity=".6" stroke-width="3"/>
+<g fill="none" stroke="#8fd3ff" stroke-opacity=".3" stroke-width="2">
+<ellipse cx="880" cy="315" rx="150" ry="220"/><ellipse cx="880" cy="315" rx="80" ry="220"/>
+<path d="M660 315h440M690 200h380M690 430h380"/>
+</g>
+<circle cx="800" cy="240" r="34" fill="#ff5c8a"/><text x="800" y="254" text-anchor="middle" font-size="38" font-weight="700" fill="#ffffff" font-family="Tahoma,Arial,sans-serif">؟</text>
+<text x="560" y="290" text-anchor="end" font-size="92" font-weight="700" fill="#f4f8fc" font-family="Tahoma,Arial,sans-serif">سرّ الخريطة</text>
+<text x="560" y="370" text-anchor="end" font-size="40" fill="#f2c57c" font-family="Tahoma,Arial,sans-serif">نفهم العالم من الخريطة، لا نحفظه</text>
+</svg>
