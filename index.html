@@ -2,6 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سرّ الخريطة — ألغاز جغرافية من حول العالم</title>
 <meta name="description" content="«سرّ الخريطة»: ألغاز جغرافية قصيرة بالعربية من حول العالم. لغز من الخريطة، وجواب من مصادر رسمية. فيديوهات قصيرة جديدة بانتظام على يوتيوب وإنستغرام وتيك توك وفيسبوك وإكس.">
@@ -28,10 +31,38 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--sea);color:var(--ink);font:17px/1.75 "Segoe UI","SF Arabic","Geeza Pro","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;overflow-x:clip}
 a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+::selection{background:var(--pink);color:var(--deep)}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;inset-inline-start:16px;top:-60px;z-index:20;background:var(--sand);color:var(--deep);padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 300px at 85% 15%,rgba(255,92,138,.16),transparent 65%),radial-gradient(520px 380px at 8% 90%,rgba(143,211,255,.14),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1 span{background:linear-gradient(90deg,var(--sand),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px;padding:0;list-style:none}
+.badges li{border:1px solid var(--line);background:rgba(143,211,255,.07);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--mute)}
+.badges b{color:var(--sky);font-weight:700}
+@media(max-width:860px){.badges{justify-content:center}}
+.btn{transition:transform .18s,box-shadow .18s}
+.btn.main{box-shadow:0 10px 28px rgba(255,92,138,.35)}
+.btn:hover{transform:translateY(-2px)}
+.card{overflow:hidden}
+.card::after{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,var(--sky),var(--pink),var(--sand));opacity:0;transition:opacity .2s}
+.card:hover::after,.card:focus-visible::after{opacity:1}
+.card .map{border:1px solid var(--line)}
+.band h2{display:flex;align-items:center;gap:14px}
+.band h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.step{transition:background .2s}.step:hover{background:#0a2c4c}
+.pf{transition:transform .18s,border-color .18s}.pf:hover{transform:translateY(-2px)}
+.top{box-shadow:0 8px 30px rgba(0,0,0,.25)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.globe .pin{animation:floaty 4.5s ease-in-out infinite}
+.globe .pin:nth-of-type(2){animation-delay:1.2s}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:rgba(6,26,46,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -60,12 +91,14 @@ a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 .globe{width:100%;max-width:560px;justify-self:center;aspect-ratio:1}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0;text-align:center}.hero p.lead{margin-inline:auto}.cta{justify-content:center}.globe{max-width:340px;grid-row:1}}
 </style>
+<main id="main">
 <section class="hero"><div class="wrap">
 <div>
 <div class="motto">نفهم العالم من الخريطة، لا نحفظه</div>
 <h1>كل خريطة<br>تخفي <span>سرًّا</span></h1>
 <p class="lead">ألغاز جغرافية قصيرة بالعربية: سؤال يظهر في الخريطة من أول نظرة، وجواب واضح من مصادر رسمية، وألغاز جديدة بانتظام.</p>
-<div class="cta"><a class="btn main" href="https://www.youtube.com/@SirrAlKharita" rel="noopener">شاهد على يوتيوب</a><a class="btn ghost" href="#puzzles">تصفّح الألغاز</a></div>
+<ul class="badges"><li><b>✓</b> مصادر رسمية</li><li><b>✓</b> مراجعة مستقلة</li><li><b>✓</b> إفصاح عن الذكاء الاصطناعي</li></ul>
+<div class="cta" style="margin-top:26px"><a class="btn main" href="https://www.youtube.com/@SirrAlKharita" rel="noopener noreferrer">شاهد على يوتيوب</a><a class="btn ghost" href="#puzzles">تصفّح الألغاز</a></div>
 </div>
 <svg class="globe" viewBox="0 0 500 500" role="img" aria-label="كرة أرضية بخطوط الطول والعرض وعلامات ألغاز">
 <defs>
@@ -109,19 +142,19 @@ a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 <h2>الألغاز المنشورة</h2>
 <p class="sub">كل لغز يبدأ بشيء غريب تراه في الخريطة، وينتهي بجواب واحد موثّق. نشرنا حتى الآن ألغازًا من هذه الدول، وتُضاف إليها ألغاز جديدة بانتظام.</p>
 <div class="cards">
-<a class="card" href="https://youtube.com/shorts/OdnpMSggsSI" rel="noopener">
+<a class="card" href="https://youtube.com/shorts/OdnpMSggsSI" rel="noopener noreferrer">
 <div class="map"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 30h200M0 60h200M0 90h200M40 0v120M80 0v120M120 0v120M160 0v120" stroke="#8fd3ff" stroke-opacity=".14"/><text x="100" y="78" text-anchor="middle" font-size="40" font-weight="700" fill="#f2c57c" fill-opacity=".9" font-family="Tahoma,Arial,sans-serif">أستراليا</text><circle cx="176" cy="22" r="11" fill="#ff5c8a"/><text x="176" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Tahoma,Arial,sans-serif">؟</text></svg></div>
 <span class="tag">عالمي</span><h3>أستراليا</h3><p>ما الذي تكشفه خريطة السكان في أستراليا؟</p><span class="go">شاهد اللغز ←</span></a>
-<a class="card" href="https://youtube.com/shorts/ilm68JNHEZI" rel="noopener">
+<a class="card" href="https://youtube.com/shorts/ilm68JNHEZI" rel="noopener noreferrer">
 <div class="map"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 30h200M0 60h200M0 90h200M40 0v120M80 0v120M120 0v120M160 0v120" stroke="#8fd3ff" stroke-opacity=".14"/><text x="100" y="78" text-anchor="middle" font-size="40" font-weight="700" fill="#f2c57c" fill-opacity=".9" font-family="Tahoma,Arial,sans-serif">السعودية</text><circle cx="176" cy="22" r="11" fill="#ff5c8a"/><text x="176" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Tahoma,Arial,sans-serif">؟</text></svg></div>
 <span class="tag ar">عربي</span><h3>السعودية</h3><p>لغز من خريطة المملكة العربية السعودية.</p><span class="go">شاهد اللغز ←</span></a>
-<a class="card" href="https://youtube.com/shorts/TCdhUtHQf5k" rel="noopener">
+<a class="card" href="https://youtube.com/shorts/TCdhUtHQf5k" rel="noopener noreferrer">
 <div class="map"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 30h200M0 60h200M0 90h200M40 0v120M80 0v120M120 0v120M160 0v120" stroke="#8fd3ff" stroke-opacity=".14"/><text x="100" y="78" text-anchor="middle" font-size="40" font-weight="700" fill="#f2c57c" fill-opacity=".9" font-family="Tahoma,Arial,sans-serif">آيسلندا</text><circle cx="176" cy="22" r="11" fill="#ff5c8a"/><text x="176" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Tahoma,Arial,sans-serif">؟</text></svg></div>
 <span class="tag">عالمي</span><h3>آيسلندا</h3><p>ما السرّ الذي تخفيه خريطة آيسلندا؟</p><span class="go">شاهد اللغز ←</span></a>
-<a class="card" href="https://youtube.com/shorts/KRnu2bXFuzA" rel="noopener">
+<a class="card" href="https://youtube.com/shorts/KRnu2bXFuzA" rel="noopener noreferrer">
 <div class="map"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 30h200M0 60h200M0 90h200M40 0v120M80 0v120M120 0v120M160 0v120" stroke="#8fd3ff" stroke-opacity=".14"/><text x="100" y="78" text-anchor="middle" font-size="40" font-weight="700" fill="#f2c57c" fill-opacity=".9" font-family="Tahoma,Arial,sans-serif">تشيلي</text><circle cx="176" cy="22" r="11" fill="#ff5c8a"/><text x="176" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Tahoma,Arial,sans-serif">؟</text></svg></div>
 <span class="tag">عالمي</span><h3>تشيلي</h3><p>لماذا يبدو شكل تشيلي على الخريطة بهذا الشكل؟</p><span class="go">شاهد اللغز ←</span></a>
-<a class="card" href="https://youtube.com/shorts/5NZ01b55GNk" rel="noopener">
+<a class="card" href="https://youtube.com/shorts/5NZ01b55GNk" rel="noopener noreferrer">
 <div class="map"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 30h200M0 60h200M0 90h200M40 0v120M80 0v120M120 0v120M160 0v120" stroke="#8fd3ff" stroke-opacity=".14"/><text x="100" y="78" text-anchor="middle" font-size="40" font-weight="700" fill="#f2c57c" fill-opacity=".9" font-family="Tahoma,Arial,sans-serif">كندا</text><circle cx="176" cy="22" r="11" fill="#ff5c8a"/><text x="176" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Tahoma,Arial,sans-serif">؟</text></svg></div>
 <span class="tag">عالمي</span><h3>كندا</h3><p>لماذا تبدو خريطة كندا مرصّعة بالبحيرات؟</p><span class="go">شاهد اللغز ←</span></a>
 </div>
@@ -176,13 +209,14 @@ a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 <h2>تابِع الألغاز</h2>
 <p class="sub">فيديوهات قصيرة جديدة بانتظام.</p>
 <div class="follow">
-<a class="pf" href="https://www.youtube.com/@SirrAlKharita" rel="noopener"><i style="background:#e03131">▶</i><span>يوتيوب<small>@SirrAlKharita</small></span></a>
-<a class="pf" href="https://www.facebook.com/SirrAlKharita" rel="noopener"><i style="background:#1877f2">f</i><span>فيسبوك<small>SirrAlKharita</small></span></a>
-<a class="pf" href="https://www.instagram.com/sirralkharita" rel="noopener"><i style="background:#c2255c">◎</i><span>إنستغرام<small>@sirralkharita</small></span></a>
-<a class="pf" href="https://www.tiktok.com/@sirralkharita" rel="noopener"><i style="background:#111c2b">♪</i><span>تيك توك<small>@sirralkharita</small></span></a>
-<a class="pf" href="https://x.com/SirrAlKharita" rel="noopener"><i style="background:#000000">𝕏</i><span>إكس<small>@SirrAlKharita</small></span></a>
+<a class="pf" href="https://www.youtube.com/@SirrAlKharita" rel="noopener noreferrer"><i style="background:#e03131">▶</i><span>يوتيوب<small>@SirrAlKharita</small></span></a>
+<a class="pf" href="https://www.facebook.com/SirrAlKharita" rel="noopener noreferrer"><i style="background:#1877f2">f</i><span>فيسبوك<small>SirrAlKharita</small></span></a>
+<a class="pf" href="https://www.instagram.com/sirralkharita" rel="noopener noreferrer"><i style="background:#c2255c">◎</i><span>إنستغرام<small>@sirralkharita</small></span></a>
+<a class="pf" href="https://www.tiktok.com/@sirralkharita" rel="noopener noreferrer"><i style="background:#111c2b">♪</i><span>تيك توك<small>@sirralkharita</small></span></a>
+<a class="pf" href="https://x.com/SirrAlKharita" rel="noopener noreferrer"><i style="background:#000000">𝕏</i><span>إكس<small>@SirrAlKharita</small></span></a>
 </div>
 </div></section>
+</main>
 
 <style>
 footer{padding:36px 0 44px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
