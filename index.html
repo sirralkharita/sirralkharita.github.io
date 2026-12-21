@@ -177,7 +177,9 @@ a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 <style>
 .globe-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:28px;align-items:start}
 .globe-stage{position:relative;background:radial-gradient(90% 90% at 50% 40%,#103558,#061a2e);border:1px solid var(--line);border-radius:22px;overflow:hidden}
-#globe-canvas{display:block;width:100%;aspect-ratio:1;max-height:720px;cursor:grab;touch-action:none}
+.globe-wrap{position:relative}
+#globe-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#globe-canvas{position:relative;display:block;width:100%;aspect-ratio:1;max-height:720px;cursor:grab;touch-action:none}
 #globe-canvas:active{cursor:grabbing}
 .globe-tools{position:absolute;inset-inline-start:14px;bottom:14px;display:flex;gap:8px}
 .globe-tools button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(6,26,46,.85);color:var(--ink);font-size:20px;cursor:pointer}
@@ -195,10 +197,10 @@ a{color:var(--sky)}h1,h2,h3{line-height:1.2;margin:0;font-weight:700}
 </style>
 <section class="band" id="globe"><div class="wrap">
 <h2>تصفّح الكوكب</h2>
-<p class="sub">مجسّم تفاعلي للكرة الأرضية: دوّرها، قرّب، واضغط أي دولة من ١٧٧ دولة لعرض تفاصيلها — القارة والمنطقة والسكان والناتج المحلي والموقع.</p>
+<p class="sub">مجسّم تفاعلي للكرة الأرضية بمظهرها الطبيعي كما تُرى من الفضاء: دوّرها، قرّب، واضغط أي دولة من ١٧٧ دولة لعرض تفاصيلها — القارة والمنطقة والسكان والناتج المحلي والموقع.</p>
 <div class="globe-grid">
 <div class="globe-stage">
-<canvas id="globe-canvas" role="img" aria-label="كرة أرضية تفاعلية: اسحب للتدوير واضغط دولة لعرض تفاصيلها"></canvas>
+<div class="globe-wrap"><canvas id="globe-gl" aria-hidden="true"></canvas><canvas id="globe-canvas" role="img" aria-label="كرة أرضية تفاعلية بمظهر طبيعي من صور الأقمار الصناعية: اسحب للتدوير واضغط دولة لعرض تفاصيلها"></canvas></div>
 <div class="globe-tools">
 <button id="globe-zoom-in" type="button" aria-label="تكبير">+</button>
 <button id="globe-zoom-out" type="button" aria-label="تصغير">−</button>
@@ -274,7 +276,7 @@ footer p{margin:0}
 <footer><div class="wrap">
 <p><b style="color:var(--ink)">إفصاح:</b> نقدّم محتوى جغرافيًا مبسّطًا بالاستعانة بالذكاء الاصطناعي (في الكتابة والصوت والرسوم)، مع مراجعة المعلومات والمصادر قبل النشر. ونُفصح عن استخدام الذكاء الاصطناعي في الفيديوهات وأوصافها.</p>
 <p>الموقع لا يستخدم أدوات تحليل أو تتبّع إعلاني خاصة بنا، ولا يطلب بيانات شخصية. قد يسجّل مزوّد الاستضافة GitHub عنوان IP لأغراض الأمان. عند فتح رابط خارجي، تُطبَّق سياسة خصوصية تلك المنصة.</p>
-<p>© 2026 Omar Adel — سرّ الخريطة. الحقوق محفوظة للمحتوى الأصلي، مع مراعاة حقوق وترخيص المواد الخارجية. بيانات الكرة الأرضية من Natural Earth (ملك عام)، مبسّطة للويب.</p>
+<p>© 2026 Omar Adel — سرّ الخريطة. الحقوق محفوظة للمحتوى الأصلي، مع مراعاة حقوق وترخيص المواد الخارجية. صورة سطح الأرض من NASA Blue Marble (ملك عام)، وبيانات الدول والحدود من Natural Earth (ملك عام)، مبسّطة للويب.</p>
 </div></footer>
 
 <script src="globe-data.js" defer></script>
